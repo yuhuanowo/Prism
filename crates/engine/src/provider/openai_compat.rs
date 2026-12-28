@@ -1074,12 +1074,16 @@ pub fn parse_models(provider_id: &str, v: &Value) -> Vec<ModelInfo> {
                     })
                     .map(|p| p * 1_000_000.0)
             };
+            // Some gateways call it `display_name`, or repeat the id as `name`.
+            let name = ["name", "display_name"]
+                .iter()
+                .filter_map(|k| m.get(*k).and_then(|x| x.as_str()))
+                .map(str::trim)
+                .find(|n| !n.is_empty() && *n != id)
+                .map(str::to_string);
             Some(ModelInfo {
                 id,
-                name: m
-                    .get("name")
-                    .and_then(|x| x.as_str())
-                    .map(|s| s.to_string()),
+                name,
                 provider_id: Some(provider_id.to_string()),
                 context_window: ctx,
                 context_source: ctx.map(|_| "server".to_string()),

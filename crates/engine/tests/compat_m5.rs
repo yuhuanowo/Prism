@@ -520,3 +520,19 @@ fn reasoning_params_from_v2_capabilities() {
     let b = openai_compat::build_request_body(&req, &CompatOptions::new());
     assert!(b.get("reasoning_effort").is_none());
 }
+
+#[test]
+fn a_model_list_gives_the_name_a_server_shows() {
+    let list = json!({"data": [
+        {"id": "own/Qwen4-35B-A3B-mtp", "display_name": "Qwen4 35B A3B"},
+        {"id": "a/b", "name": "A: B", "display_name": "B"},
+        {"id": "same", "name": "same", "display_name": "Same One"},
+        {"id": "bare", "name": "bare", "display_name": " "},
+    ]});
+    let names: Vec<_> = prism_engine::provider::openai_compat::parse_models("p", &list)
+        .into_iter()
+        .map(|m| m.name)
+        .collect();
+    let some = |s: &str| Some(s.to_string());
+    assert_eq!(names, [some("Qwen4 35B A3B"), some("A: B"), some("Same One"), None]);
+}
