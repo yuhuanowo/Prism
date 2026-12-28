@@ -1,120 +1,75 @@
-<h1 align="center">
-  <img src="docs/media/banner.webp" alt="Prism: an agentic development environment for any model" width="100%" />
-</h1>
+# Prism Themes
 
-<p align="center">
-  <a href="https://github.com/NoobBandi/Prism/actions/workflows/verify.yml"><img src="https://github.com/NoobBandi/Prism/actions/workflows/verify.yml/badge.svg" alt="Verify" /></a>
-  <a href="https://github.com/NoobBandi/Prism/releases"><img src="https://img.shields.io/github/v/release/NoobBandi/Prism?include_prereleases" alt="Release" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only" /></a>
-</p>
+**One desktop app, drawn with four UI libraries: [YunUI](https://github.com/YuhuanStudio/YunUI), [shadcn/ui](https://ui.shadcn.com), [HeroUI](https://heroui.com) and [Once UI](https://once-ui.com).**
 
-<p align="center">
-  <a href="https://github.com/NoobBandi/Prism/releases"><b>Download</b></a> ·
-  <a href="docs/FEATURES.md">Features</a> ·
-  <a href="docs/CONFIGURATION.md">Configuration</a> ·
-  <a href="docs/releases/">Release notes</a>
-</p>
+English · [繁體中文](README.zh-Hant.md)
 
-**Prism is a desktop agentic development environment (ADE): a Rust agent engine in a Tauri 2 app.**
+<table>
+<tr><td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/themes/yunui-dark.webp" /><img src="docs/media/themes/yunui-light.webp" alt="YunUI" width="100%" /></picture><br /><b>YunUI</b></td><td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/themes/shadcn-dark.webp" /><img src="docs/media/themes/shadcn-light.webp" alt="shadcn/ui" width="100%" /></picture><br /><b>shadcn/ui</b></td></tr>
+<tr><td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/themes/heroui-dark.webp" /><img src="docs/media/themes/heroui-light.webp" alt="HeroUI" width="100%" /></picture><br /><b>HeroUI</b></td><td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/themes/once-ui-dark.webp" /><img src="docs/media/themes/once-ui-light.webp" alt="Once UI" width="100%" /></picture><br /><b>Once UI</b></td></tr>
+</table>
 
-Prism reads, edits and runs commands in your project folder, and asks before it changes anything. Bring your own model: any OpenAI-compatible, Anthropic, Gemini or OpenAI Responses endpoint, your ChatGPT plan, or your own Ollama / LM Studio server. API keys stay in the OS keyring.
+This is an example of giving a finished app another design system without forking its features. The app is [Prism](https://github.com/NoobBandi/Prism), a desktop AI coding agent. Each theme uses the library's real components, for every page of the app, and can be changed while it runs.
 
-> **Preview.** Developed and tested mainly on macOS. Windows and Linux builds are published but have seen little manual testing.
+> **Unofficial.** A modified version of Prism, not made or endorsed by its authors. It stays on one version of Prism (`d45c5b7`, just after 0.3.2, December 2026) and doesn't follow each update. To use Prism itself, get it from [its own repository](https://github.com/NoobBandi/Prism).
 
-<picture>
-  <source srcset="docs/media/demo.webp" type="image/webp" />
-  <img src="docs/media/demo.gif" alt="A discount bug in Prism: the agent finds the cause, shows its change for approval, runs the tests, sums up the fix, and the diff opens in the workbench" width="100%" />
-</picture>
+## Try it
 
-<sub>Both recordings on this page show Prism editing real files and running real tests. The model's replies are scripted.</sub>
-
-## Highlights
-
-- **Any model.** Cloud presets (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, Qwen…), self-hosted servers on this computer or your LAN, and sign-in with a ChatGPT plan.
-- **You stay in control.** Three approval levels, a sandbox that keeps commands writing only in the workspace (macOS), and a checkpoint before every change that you can roll back.
-- **A workbench beside the chat.** Open changed files as diffs, edit code, read PDFs, Word, spreadsheets and slides, or browse the web.
-- **Projects.** Give a project a name, a line about what it is and a work folder; its conversations stay together, and the AI knows what it is working on.
-- **Connectors.** Sign in to services such as Notion, GitHub, Linear or Canva in your browser, and the model can use them in a conversation.
-- **Extensible.** MCP servers, Skills and custom subagents, in the same formats Codex and Claude use.
-- **Groups.** A team of AIs in one room: a lead and members on their own models, who answer as you @ them, hand work to each other and ask you with choices. A group shows its members' faces, a picture of yours, or an icon an image model draws right in the room (`/icon a cup of coffee`, or just ask).
-- **Keep working.** In a group or an ordinary chat, turn a message into a standing order: the agents work in bursts for hours, rest at no cost in between, wake on time or on events, and stay within spending limits.
-- **Your servers over SSH.** Attach hosts to a conversation and the agent can run commands and read and edit files on them, using your own `ssh` setup. Every host has its own access level, writes show a diff first and can be restored, and passwords and keys never reach Prism or the model.
-- **Documents.** Linked notes in a folder of plain Markdown files, written in place with live formatting, tables and pictures, with links both ways and a graph of how they connect. The AI can search, read and write them, and asks before it changes one. Off until you switch it on in Settings › Features.
-- **Images and videos (Preview).** Make pictures and videos with DashScope, OpenRouter, Google Gemini and OpenAI models on your own keys, all kept in one library.
-- **Subagents and background processes.** The agent can hand tasks to subagents that work in parallel with their own context and report back, and leave a dev server or a long build running while it carries on. The inspector's Background tab lists both.
-- **Pleasant to use.** Plan dock, collapsible thinking, attachments, math, English and Traditional Chinese, and updates that install themselves.
-
-See [docs/FEATURES.md](docs/FEATURES.md) for the full list.
-
-### A team in one room
-
-The lead splits the request, two members work on it at the same time, and you approve what needs approving.
-
-<picture>
-  <source srcset="docs/media/groups.webp" type="image/webp" />
-  <img src="docs/media/groups.gif" alt="A group in Prism: the lead hands one job to the engineer and one to the writer, both work at once, the engineer asks to run the tests, and the lead reports back" width="100%" />
-</picture>
-
-### Notes the AI can work on
-
-![The Documents page: a list of notes, a note with links, a table and a checklist, and a graph of the notes around it](docs/screenshots/documents.jpg)
-
-### Any provider
-
-![OpenRouter's models grouped by maker in Settings](docs/screenshots/providers.jpg)
-
-## Install
-
-Download the latest build from [Releases](https://github.com/NoobBandi/Prism/releases):
-
-| Platform | File |
-| --- | --- |
-| macOS (Apple Silicon) | `Prism_<version>_aarch64.dmg` |
-| Windows | `Prism_<version>_x64-setup.exe` |
-| Linux | `.deb` / `.AppImage` |
-
-The macOS app is signed and notarized by Apple. The Windows build is not signed yet: on the SmartScreen warning, choose **More info → Run anyway**.
-
-From v0.2.8 on, Prism updates itself.
-
-## Getting started
-
-1. Open Prism. With no provider configured, the home screen offers popular cloud presets and self-hosted servers.
-2. Paste an API key (or, for a self-hosted server, enter its host).
-3. Choose a working folder and describe the task.
-
-Settings live in `~/.prism/config.toml` and can be edited in the app under **Settings**. See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) for the file format and where keys are read from.
-
-## Build from source
-
-Requires Rust 1.80+, Node.js 24+ and `git`.
+The quick way is in a browser, with scripted replies and no API key. It needs Rust 1.80+ and `git`:
 
 ```bash
-git clone https://github.com/NoobBandi/Prism.git
-cd Prism/app
+git clone https://github.com/yuhuanowo/prism-themes.git
+cd prism-themes
+cargo run -p prism-bridge --bin prism-devserver -- --mock --port 7878 --ui app/ui
+```
+
+Open <http://127.0.0.1:7878> and choose a theme in **Settings › Appearance**.
+
+The desktop app also needs Node.js 24+:
+
+```bash
+cd app
 npm install
 npx tauri dev
 ```
 
-The full development setup (mock backend, CLI, tests, repository layout) is in [CONTRIBUTING.md](CONTRIBUTING.md#development-setup).
+It keeps its data in `~/.prism`, as Prism does; set `PRISM_HOME` to another folder to keep them apart. Its updater is still Prism's: accepting an update puts the official Prism, without these themes, in its place.
 
-## Documentation
+## How it works
 
-- [Features](docs/FEATURES.md)
-- [Configuration](docs/CONFIGURATION.md)
-- [Release notes](docs/releases/)
-- [UI ↔ engine bridge protocol](docs/BRIDGE.md)
+| Part | Where |
+| --- | --- |
+| The theme system: what a theme can reach, and how it is loaded | [`app/ui/themes/README.md`](app/ui/themes/README.md) |
+| Every named place in the app | [`docs/THEME-HOOKS.md`](docs/THEME-HOOKS.md) |
+| The kit: Prism's parts written once, over about fifty small components | [`app/themes/kit`](app/themes/kit/README.md) |
+| The themes: which of a library's components each of those is | [`shadcn`](app/themes/shadcn), [`heroui`](app/themes/heroui), [`once-ui`](app/themes/once-ui), [`yunui`](app/themes/yunui/README.md) |
+| The check: uses the app in every theme and says what is wrong | [`app/themes/check`](app/themes/check) |
 
-## Contributing
+The app tells a theme what a place shows and what can be done there, as data and actions. The theme draws it with its own components. What a theme doesn't draw keeps Prism's look, so a theme can start small.
 
-Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+## Make your own
 
-## Credits
+- **Colours and CSS only:** copy [`docs/examples/theme-starter`](docs/examples/theme-starter) and install the folder in Settings. Nothing to build.
+- **A library of React components:** follow [the kit's README](app/themes/kit/README.md). [`shadcn/ui.jsx`](app/themes/shadcn/ui.jsx) is the shortest complete example.
 
-Prism's interface began as a fork of **[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) (黑曜棱镜) by [RMvdesi](https://github.com/RMvdesi)** (GPL-3.0-only), and was then rebuilt as a standalone Tauri app with its own Rust engine. Prism is an independent project: it is **not** an official Obsidian Prism release and is **not endorsed by RMvdesi** or the Obsidian Prism project.
+## Check it
 
-What was copied, what was adapted, and the bundled libraries (marked, DOMPurify, LobeHub Icons, CodeMirror, PDF.js, KaTeX…) are listed file by file in [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Attribution is also shown in the app under **Settings → About**.
+```bash
+cargo build -p prism-bridge --bin prism-devserver
+cd app/themes/check
+npm install && npx playwright install webkit
+npm run check                  # every theme, in light
+npm run check -- --mode dark
+```
 
-## License
+It goes through 21 stories in each look, from approving a command to editing a note, and fails on controls a theme missed, unreadable text, words cut off and things that jump.
 
-[GPL-3.0-only](LICENSE), inherited from Obsidian Prism. Model and provider logos are trademarks of their respective owners and are shown only to identify which model is in use.
+## Credits and license
+
+[GPL-3.0-only](LICENSE), as Prism is.
+
+- **[Prism](https://github.com/NoobBandi/Prism)** by NoobBandi and contributors: the app.
+- **[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) (黑曜棱镜)** by [RMvdesi](https://github.com/RMvdesi): where Prism's interface began.
+- The UI libraries keep their own licenses, listed in each theme's `LICENSES.txt` under [`app/ui/themes`](app/ui/themes).
+
+Everything else copied or adapted is in [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Model and provider logos are trademarks of their owners and only identify the model in use.

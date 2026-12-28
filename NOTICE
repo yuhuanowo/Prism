@@ -1,3 +1,12 @@
+Prism Themes: a modified version of Prism
+https://github.com/yuhuanowo/prism-themes
+
+Changed since December 2026: a theme system, and themes made with YunUI,
+shadcn/ui, HeroUI and Once UI. It is not an official Prism release and is not
+endorsed by Prism's authors. Prism's own notice follows.
+
+================================================================================
+
 Prism — desktop AI coding agent (Rust engine + Tauri 2 UI)
 https://github.com/NoobBandi/Prism
 
